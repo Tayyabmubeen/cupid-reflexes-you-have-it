@@ -15,6 +15,8 @@ function resetgame()
   colord = {}
   colors = {}
   average1 = {}
+  taverage = 0
+  avgflag = false
   max1 = 1
   min1 = 0
   turn = 1
@@ -37,6 +39,12 @@ function love.update(dt)
   if countdown<0 then
     counter = counter+dt
   end
+  -- if avgflag then
+  --   for i=1,#(average1) do
+  --     taverage = taverage+average1[i]
+  --   end
+  --   avgflag=false
+  -- end
 end
 
 function love.draw()
@@ -44,7 +52,8 @@ function love.draw()
     ss.draw()
     return
   end
-  if turn>=2 then
+  if turn>=5 then
+    avgflag=true
     r1.draw()
     return
   end
@@ -56,12 +65,16 @@ function love.draw()
       love.graphics.setBackgroundColor(rgb[rindex],rgb[gindex],rgb[bindex],.5)
       flag = true
       love.graphics.setColor(0,0,0)
-      if flag then
-        love.graphics.print(min1,50,50)
-        love.graphics.print(max1,100,100)
-      end
+    elseif countdown<0 and counter>2 then
+      love.graphics.setBackgroundColor(0,0,0,1)
+
+      taverage = taverage+2
+      countdown = 2
+      counter = 0
+      turn = turn +1
     else
       love.graphics.setBackgroundColor(0,0,0,1)
+
     end
   end
 
@@ -79,21 +92,22 @@ end
 
 function love.keypressed(key)
   if key=="kpenter" or key=="return" then
-    countdown = 1
+    countdown = 2
 
     state="start"
   end
 
   if key=="space" and flag then
     flag = false
-    table.insert(average1,counter)
+    taverage = taverage+counter
     if min1<counter then
       min1 = counter
-    elseif counter<max1 then
+    end
+    if counter<max1 then
       flag = false
       max1 = counter
     end
-    countdown = 1
+    countdown = 2
     counter = 0
     turn = turn +1
   end
