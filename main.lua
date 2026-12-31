@@ -1,5 +1,6 @@
 local ss = require('startscrean')
 local r1 = require("round1")
+local es = require("endscrean")
 
 function love.load()
   font = love.graphics.newFont(50)
@@ -14,7 +15,6 @@ function resetgame()
   rgb = {1,1,0,1,0,1,0,1,1}
   colord = {}
   colors = {}
-  average1 = {}
   taverage = 0
   avgflag = false
   max1 = 1
@@ -29,35 +29,44 @@ function resetgame()
     local tr = love.math.random(0,2)
     table.insert(colors,tr)
   end
+  rd = 0
+  gd = 0
+  bd = 0
+  rs = 0
+  gs = 0
+  bs = 0
+
+end
+
+
+function love.update(dt)
   rd = 3*colord[k]+1
   gd = 3*colord[k]+2
   bd = 3*colord[k]+3
   rs = 3*colors[k]+1
   gs = 3*colors[k]+2
   bs = 3*colors[k]+3
-
-end
-
-function love.update(dt)
   if countdown>0 then
     countdown = countdown-dt
   end
   if countdown<0 then
     counter = counter+dt
   end
-  if state=="round2" then
-    k=colord[turn-4]
-  end
 end
+
 
 function love.draw()
   if state=="play" then
     ss.draw()
     return
   end
-  if turn>=5 then
+  if turn>=5 and state ~= "round2" then
     avgflag=true
     r1.draw()
+    return
+  end
+  if turn==5 and state == 'round2' then
+    es.draw()
     return
   end
   if state == "start" then
@@ -79,7 +88,6 @@ function love.draw()
     end
   end
   if state == "round2" then
-    love.graphics.print(countdown)
     if countdown<0 and counter<2 then
       love.graphics.setBackgroundColor(rgb[rd],rgb[gd],rgb[bd])
       flag = true
@@ -95,13 +103,17 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.print("If Screen Color is this",40,100,0,1.6)
       love.graphics.print("Then press 'Space' otherwise 'LeftShift'",70,420,0,1.3)
+      love.graphics.print(colors,0,40)
+      love.graphics.print(colord,0,80)
       love.graphics.setColor(rgb[rs],rgb[gs],rgb[bs])
       love.graphics.rectangle("fill",250,200,300,200)
       love.graphics.setColor(1,1,1)
+
     end
   end
-
 end
+
+
 
 function love.keypressed(key)
   if key=="kpenter" or key=="return" and state == "play" then
@@ -109,7 +121,7 @@ function love.keypressed(key)
     state="start"
   end
 
-  if key=="space" and flag then
+  if key=="space" and flag  and state ~= "round2" and counter > 0 then
     flag = false
     taverage = taverage+counter
     if min1<counter then
@@ -120,6 +132,7 @@ function love.keypressed(key)
       max1 = counter
     end
     countdown = 2
+    k = k+1
     counter = 0
     turn = turn +1
   end
@@ -129,16 +142,23 @@ function love.keypressed(key)
     resetgame()
   end
 
-  if key == 'lshift' and state == 'round2' and colord[k] ~= colors[k] then
-    if min1<counter then
-      min1 = counter
-    end
-    if counter<max1 then
-      flag = false
-      max1 = counter
-    end
+  if state == "round2" and flag then
+
+    flag = false
     countdown = 2
+    k = k+1
     counter = 0
     turn = turn +1
+
+    if key=='space' and colord[k]==colors[k] and counter>0 then
+      taverage = taverage+counter
+      if min1<counter  then min1 = counter end
+      if counter<max1 then flag = false max1 = counter end
+  
+    elseif key == 'lshift'  and colord[k]~=colors[k] then
+      taverage = taverage+counter
+      if min1<counter then min1 = counter end
+      if counter<max1 then flag = false max1 = counter end
+    end
   end
 end
