@@ -56,7 +56,7 @@ end
 
 
 function love.draw()
-  if state=="play" then
+  if state=="play" and turn <=5 then
     ss.draw()
     return
   end
@@ -66,6 +66,7 @@ function love.draw()
     return
   end
   if turn==5 and state == 'round2' then
+    state = "play"
     es.draw()
     return
   end
@@ -103,8 +104,6 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.print("If Screen Color is this",40,100,0,1.6)
       love.graphics.print("Then press 'Space' otherwise 'LeftShift'",70,420,0,1.3)
-      love.graphics.print(colors,0,40)
-      love.graphics.print(colord,0,80)
       love.graphics.setColor(rgb[rs],rgb[gs],rgb[bs])
       love.graphics.rectangle("fill",250,200,300,200)
       love.graphics.setColor(1,1,1)
