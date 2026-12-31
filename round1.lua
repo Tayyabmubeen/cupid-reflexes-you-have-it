@@ -10,7 +10,7 @@ function r1.draw()
   love.graphics.setColor(0,1,0)
   love.graphics.print("With average reaction time",150,350,0,1.5,1.3)
   love.graphics.setColor(1,1,1)
-  love.graphics.print(taverage/(turn-1),200,400,0,1.6,2)
+  love.graphics.print(taverage/(c),200,400,0,1.6,2)
 end
 
 return r1

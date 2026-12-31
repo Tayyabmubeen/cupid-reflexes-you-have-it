@@ -17,11 +17,14 @@ function resetgame()
   colors = {}
   taverage = 0
   avgflag = false
-  max1 = 1
+  max1 = 2
   min1 = 0
+  max2 = 2
+  min2 = 0
   turn = 1
   countdown = 2
   counter = 0
+  c = 0
   flag = false
   for i=1,24 do
     local rt = love.math.random(0,2)
@@ -56,7 +59,7 @@ end
 
 
 function love.draw()
-  if state=="play" and turn <=5 then
+  if state=="play" and turn <4 then
     ss.draw()
     return
   end
@@ -66,7 +69,6 @@ function love.draw()
     return
   end
   if turn==5 and state == 'round2' then
-    state = "play"
     es.draw()
     return
   end
@@ -122,6 +124,7 @@ function love.keypressed(key)
 
   if key=="space" and flag  and state ~= "round2" and counter > 0 then
     flag = false
+    c = c+1
     taverage = taverage+counter
     if min1<counter then
       min1 = counter
@@ -143,21 +146,22 @@ function love.keypressed(key)
 
   if state == "round2" and flag then
 
+    if key=='space' and colord[k]==colors[k] and counter>0 then
+      taverage = taverage+counter
+      c = c+1
+      if min2<counter  then min2 = counter end
+      if counter<max2 then  max2 = counter end
+  
+    elseif key == 'lshift'  and colord[k]~=colors[k] then
+      taverage = taverage+counter
+      c = c+1
+      if min2<counter then min2 = counter end
+      if counter<max2 then max2 = counter end
+    end
     flag = false
     countdown = 2
     k = k+1
     counter = 0
     turn = turn +1
-
-    if key=='space' and colord[k]==colors[k] and counter>0 then
-      taverage = taverage+counter
-      if min1<counter  then min1 = counter end
-      if counter<max1 then flag = false max1 = counter end
-  
-    elseif key == 'lshift'  and colord[k]~=colors[k] then
-      taverage = taverage+counter
-      if min1<counter then min1 = counter end
-      if counter<max1 then flag = false max1 = counter end
-    end
   end
 end
