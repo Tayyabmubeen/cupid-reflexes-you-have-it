@@ -26,7 +26,7 @@ function resetgame()
   counter = 0
   c = 0
   flag = false
-  for i=1,24 do
+  for i=1,50 do
     local rt = love.math.random(0,2)
     table.insert(colord,rt)
     local tr = love.math.random(0,2)
@@ -59,16 +59,16 @@ end
 
 
 function love.draw()
-  if state=="play" and turn <4 then
+  if state=="play" and turn <5 then
     ss.draw()
     return
   end
-  if turn>=5 and state ~= "round2" then
+  if turn>=19 and state ~= "round2" then
     avgflag=true
     r1.draw()
     return
   end
-  if turn==5 and state == 'round2' then
+  if turn==19 and state == 'round2' then
     es.draw()
     return
   end
@@ -139,7 +139,7 @@ function love.keypressed(key)
     turn = turn +1
   end
 
-  if key=="rshift" and turn==5 and state~='round2' then
+  if key=="rshift" and turn==19 and state~='round2' then
     state = 'round2'
     resetgame()
   end
