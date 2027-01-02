@@ -1,6 +1,6 @@
 # Reflexes! You have it!
 
-[![Reflexes! You have it!](https://cupid.hackclub.com/api/games/5x303fddqd/thumbnail.png?v=8c70fb0998e3)](https://cupid.hackclub.com/play/5x303fddqd)
+[![Reflexes! You have it!](https://cupid.hackclub.com/api/games/5x303fddqd/thumbnail.png?v=a566a51d8542)](https://cupid.hackclub.com/play/5x303fddqd)
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/5x303fddqd)**
 
